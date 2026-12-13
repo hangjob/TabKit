@@ -1,7 +1,10 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { verifyFiles } from './check-release.mjs'
 
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
 const web = new URL('../dist/web/', import.meta.url)
+verifyFiles(fileURLToPath(web), 'web')
 for (const target of ['chromium', 'firefox']) {
   const dir = new URL('../dist/' + target + '/', import.meta.url)
   const manifest = {
@@ -25,4 +28,5 @@ for (const target of ['chromium', 'firefox']) {
   await mkdir(dir, { recursive: true })
   await cp(web, dir, { recursive: true })
   await writeFile(new URL('manifest.json', dir), JSON.stringify(manifest, null, 2))
+  verifyFiles(fileURLToPath(dir), target)
 }

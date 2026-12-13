@@ -24,5 +24,7 @@
 !/scripts/
 !/scripts/extensions.mjs
 !/scripts/check-public.mjs
+!/scripts/check-release.mjs
+!/scripts/release.test.mjs
 !/screenshots/
 !/screenshots/desktop.png
