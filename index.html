@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="./tabkit.png" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>TabKit · 新标签页</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="./tabkit.png" width="28" height="28" alt="" />TabKit <small>演示版</small></h1>
+      <button id="help" aria-label="关于演示版" aria-haspopup="dialog" title="关于演示版"></button>
+    </header>
+    <main>
+      <section aria-label="本地时间">
+        <time id="clock"><span></span><span></span><i></i><span></span><span></span></time>
+        <p id="date"></p>
+      </section>
+      <form role="search">
+        <select aria-label="搜索引擎">
+          <option value="https://www.bing.com/search?q=">Bing</option>
+          <option value="https://www.google.com/search?q=">Google</option>
+          <option value="https://www.baidu.com/s?wd=">百度</option>
+        </select>
+        <input type="search" aria-label="搜索或输入网址" placeholder="搜索或输入网址" autocomplete="off" required />
+        <button aria-label="搜索" type="submit"></button>
+      </form>
+      <nav aria-label="快捷方式"></nav>
+      <div class="widgets">
+        <section class="tasks">
+          <h2>今日待办 <output></output></h2>
+          <div id="items"></div>
+        </section>
+        <section class="weather">
+          <h2>厦门 <small>示例</small></h2>
+          <div class="forecast"><strong>24°</strong><span class="sky" aria-hidden="true"></span></div>
+          <p>晴间多云　 21° / 27°</p>
+        </section>
+        <section class="github">
+          <h2>GitHub 贡献 <small>示例</small></h2>
+          <div id="weeks" aria-hidden="true"></div>
+          <p></p>
+        </section>
+      </div>
+    </main>
+    <dialog aria-labelledby="about">
+      <h2 id="about">TabKit 演示版</h2>
+      <p>按 <kbd>/</kbd> 聚焦搜索框，输入关键词或网址后按回车。点击搜索框左侧的名称可切换搜索引擎。</p>
+      <p>勾选待办可以体验进度变化，刷新后会重置。天气和 GitHub 贡献图使用示例数据。</p>
+      <form method="dialog"><button autofocus>知道了</button></form>
+    </dialog>
+  </body>
+</html>
